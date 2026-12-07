@@ -31,3 +31,15 @@ jobs:
     secrets:
       APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+
+  docs-coverage:
+    # After the audit job, but run even when an earlier job fails.
+    needs: [github-config, agent-audit]
+    if: ${{ !cancelled() }}
+    uses: vergil-project/vergil-actions/.github/workflows/ops-docs-coverage.yml@v2.1
+    permissions:
+      contents: read
+    # Keys passed by name, not `inherit`: the reusable workflow is in another org.
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
